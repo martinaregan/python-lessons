@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Python trainer</title>
+<meta name="description" content="Short Python lessons with real code you can run on your phone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#ffb3cf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#5a1237" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Python">
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(fonts/familjen.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b14);--ink:light-dark(#2b0b1b,#ffeaf2);--soft:light-dark(#70445a,#d9a9bf);--hero:light-dark(#ffb3cf,#5a1237);--tint:light-dark(#ffeaf2,#32131f);--line:light-dark(#edc3d4,#5b2a3f);--hot:light-dark(#b80f52,#ff86b3);--on:light-dark(#fff,#2b0b1b);--ok:light-dark(#0b6b4f,#7fe0ba);--okbg:light-dark(#dcf5ea,#0e3a2c);--code:#2b0b1b;--codeink:#ffeaf2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(32px,8vw,46px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:10px 0;max-width:66ch}ul{padding-left:20px;margin:10px 0}li{margin:5px 0}a{color:var(--hot)}
+.w{max-width:760px;margin:auto;padding:0 18px}[hidden]{display:none!important}
+button,summary{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+code{font:.92em ui-monospace,Menlo,monospace;background:var(--tint);padding:1px 5px;border-radius:5px}
+pre{overflow-x:auto;background:var(--code);color:var(--codeink);padding:14px;border-radius:12px;font:15px/1.55 ui-monospace,Menlo,monospace;margin:12px 0;border:1px solid var(--line)}
+.go,.alt{display:inline-block;border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
+.go{background:var(--hot);color:var(--on);border:2px solid var(--hot)}.alt{background:none;border:2px solid var(--line);color:inherit;font-weight:500}
+.small{font-size:15px;color:var(--soft)}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.hero[hidden]+main{padding-top:calc(24px + env(safe-area-inset-top,0px))!important}
+#gh input{display:block;width:100%;font:16px ui-monospace,Menlo,monospace;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:46px;margin:4px 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero{background:var(--hero);padding:calc(24px + env(safe-area-inset-top,0px)) 0 14px;overflow:hidden}.hero svg{display:block;width:100%;margin-top:8px}
+#tongue{animation:lick 4s infinite;transform-origin:0 0}@keyframes lick{0%,80%,100%{transform:scaleX(0)}86%,94%{transform:scaleX(1)}}
+main{padding-top:24px!important;outline:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}
+nav a{padding:14px 2px;text-align:center;text-decoration:none;color:var(--soft);font-size:16px;border-top:3px solid transparent}
+nav a[aria-current]{color:var(--hot);font-weight:700;border-color:var(--hot)}
+details{border-bottom:1px solid var(--line)}summary{padding:12px 0;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}summary span{font-size:15px;color:var(--soft);font-weight:500;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0;text-decoration:none;color:inherit;min-height:48px}
+.row em{font-style:normal;font-size:15px;color:var(--soft);flex:none}.row em.y{color:var(--ok);font-weight:700}
+.q{margin:28px 0;padding-top:20px;border-top:1px solid var(--line)}
+.op{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.op.r{border-color:var(--ok);background:var(--okbg)}.op.x{border-color:var(--hot);background:var(--tint)}.op:disabled{cursor:default;color:inherit}
+.ln{font:15px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:4px 10px;min-height:60px;margin:10px 0}
+.ed{display:flex;background:var(--code);color:var(--codeink);border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;overflow:hidden;margin-top:12px}
+.ed pre{margin:0;border:0;border-radius:0;background:none;padding:12px 0 12px 10px;color:#c98aa6;text-align:right;flex:none;font-size:16px;line-height:24px;overflow:hidden;user-select:none}
+.ed textarea{flex:1;border:0;background:none;color:inherit;caret-color:#ffe14d;font:16px/24px ui-monospace,Menlo,monospace;padding:12px;resize:none;white-space:pre;overflow-x:auto;overflow-y:hidden;outline-offset:-3px;border-radius:0;display:block;tab-size:4}
+.ks{display:flex;gap:6px;overflow-x:auto;background:#451329;padding:7px;border-radius:0 0 12px 12px;border:1px solid var(--line);border-top:0}
+.ks button{flex:none;min-width:44px;background:#6a2442;color:#fff;border:0;border-radius:8px;font:700 17px ui-monospace,Menlo,monospace;touch-action:manipulation}
+.out{margin:10px 0}.out pre{background:var(--tint);color:var(--ink);white-space:pre-wrap;margin:0;min-height:24px}
+.msg{border-radius:12px;padding:10px 14px;margin:10px 0}.msg p{margin:4px 0}.msg.good{background:var(--okbg)}.msg.bad{background:var(--tint)}
+.ask{display:flex;gap:8px;margin-top:8px}.ask input,.gin{flex:1;font:16px ui-monospace,Menlo,monospace;color:inherit;background:var(--bg);border:2px solid var(--hot);border-radius:10px;padding:10px;width:100%;min-height:46px}
+</style></head><body>
+<header class="hero" id="hero"><div class="w"><h1>Python trainer</h1><p id="line">Short lessons, real code.</p><a class="go" id="next" href="#lesson-vars">Start</a>
+<svg viewBox="0 0 400 190" role="img" aria-label="A snake that gets longer as you finish lessons">
+<path id="track" d="M20 40H330a30 30 0 0 1 0 60H70a30 30 0 0 0 0 60H345" fill="none" stroke="light-dark(#ff94bb,#7a1f4e)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 16"/>
+<g transform="translate(378 160)"><circle r="13" fill="#e4253b"/><path d="M-7-4a8 8 0 0 1 6-5" stroke="#ff9aa6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M0-12q1-8 7-9" stroke="#5b3215" stroke-width="3" fill="none"/><path d="M3-15q8-5 12 1-7 4-12-1" fill="#1f9d55"/></g>
+<path id="shade" fill="none" stroke="#0d5c30" stroke-width="27" stroke-linecap="round" transform="translate(0 4)"/><path id="body" fill="none" stroke="#23a65c" stroke-width="26" stroke-linecap="round"/><path id="spots" fill="none" stroke="#ffe14d" stroke-width="9" stroke-linecap="round"/>
+<g id="head"><g id="tongue"><path d="M20 2h12l6-5M32 2l6 5" stroke="#e4253b" stroke-width="3" fill="none" stroke-linecap="round"/></g><ellipse rx="25" ry="19" cy="3" fill="#0d5c30"/><ellipse rx="25" ry="19" fill="#23a65c"/><ellipse cx="4" cy="-7" rx="14" ry="6" fill="#4cc67f"/><circle cx="5" cy="-9" r="6.5" fill="#fff"/><circle cx="5" cy="9" r="6.5" fill="#fff"/><circle cx="7" cy="-9" r="3.4" fill="#2b0b1b"/><circle cx="7" cy="9" r="3.4" fill="#2b0b1b"/></g></svg></div></header>
+<main class="w" id="main" tabindex="-1"></main>
+<div class="w"><div id="gh"></div><p class="small" id="sync" role="status"></p></div>
+<nav aria-label="Sections"><div><a href="#learn">Learn</a><a href="#games">Games</a><a href="#play">Code</a><a href="#cheat">Cheats</a></div></nav>
+<div hidden id="files"></div>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body></html>
