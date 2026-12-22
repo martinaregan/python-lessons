@@ -219,11 +219,13 @@ print("Tonight:", random.choice(snacks))`,"Your code",v=>put("d-play",v)),bar=el
   c.onclick=async()=>{try{await navigator.clipboard.writeText(ed.get());c.textContent="Copied"}catch{c.textContent="Couldn't copy"}setTimeout(()=>c.textContent="Copy",1500)};
   x.onclick=()=>{if(old!=null){ed.set(old);old=null;x.textContent="Clear"}else{old=ed.get();ed.set("");res.innerHTML="";x.textContent="Undo clear"}};
 },
-cheat(m){m.innerHTML=`<h1>Cheat sheet</h1><p>For when you can't remember how to write something.</p>`+CHEAT.map((c,i)=>`<details ${i==2?"open":""}><summary>${c[0]}</summary><pre>${esc(c[1])}</pre></details>`).join("")}
+cheat(m){cheatPage(m)},
+days(m,n){daysPage(m,+n)},
+project(m,n){projectPage(m,+n)}
 };
 function after(box,ok,why,next){box.innerHTML=`<div class="msg ${ok?"good":"bad"}"><p><b>${ok?"Got it.":"Not this time."}</b> ${esc(why)}</p></div>`;const b=el("button","go","Next");b.onclick=next;box.append(b);b.focus({preventScroll:true})}
 function over(m,g,s,n){if(s>(val("g-"+g)??-1))put("g-"+g,s);m.innerHTML=`<h1>${s} of ${n}</h1><p>${s==n?"Clean sweep.":s>=n/2?"Not bad at all.":"Rough round. Go back over a lesson and have another go."}</p><div class="bar"><button class="go">Play again</button><a class="alt" href="#games">All games</a></div>`;m.querySelector("button").onclick=()=>V[g](m)}
-const main=$("main"),TAB={lesson:"learn",review:"learn",bugs:"games",guess:"games"};
+const main=$("main"),TAB={project:"days",lesson:"learn",review:"learn",bugs:"games",guess:"games"};
 function route(){
   runs++;const h=location.hash.slice(1)||"learn",i=h.indexOf("-"),v=i<0?h:h.slice(0,i),name=Object.hasOwn(V,v)?v:"learn";
   V[name](main,h.slice(i+1));$("hero").hidden=$("gh").hidden=name!="learn";if(name=="learn")hero();
@@ -243,7 +245,7 @@ function drawGH(){
 }
 async function sync(){ // on opening: bring in anything done on another device, then send anything missing
   if(!GH)return;try{const c=await ghGet(),had=JSON.stringify(c?.s||{});
-    if(c&&merge(c.s)){local();if(/^#?(learn|games|cheat)?$/.test(location.hash))route()}
+    if(c&&merge(c.s)){local();if(/^#?(learn|games|cheat|days|project)?$/.test(location.hash))route()}
     const theirs=JSON.parse(had);if(Object.keys(S).some(k=>!theirs[k]||S[k].t>theirs[k].t))push();else say("Progress saved to GitHub.")}catch(e){say(trouble(e))}
 }
 drawGH();say(saved?"Progress is saved on this device.":"This browser isn't saving progress.");

@@ -1,0 +1,28 @@
+/* Cheat sheet, course tracker and project */
+.find,.note{display:block;width:100%;font:500 17px/1.4 "Familjen Grotesk",system-ui,sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px;margin:6px 0 14px}
+.note{resize:vertical}
+#cq{margin:14px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:26px}
+.tiles button{background:var(--tint);border:0;border-radius:12px;padding:10px 2px 9px;font-size:14px;line-height:1.2}
+.tiles b{display:block;font:700 19px/1.4 ui-monospace,Menlo,monospace;color:var(--hot)}
+.tiles [aria-pressed=true]{background:var(--hot);color:var(--on);font-weight:700}.tiles [aria-pressed=true] b{color:inherit}
+#cl h2{margin:22px 0 4px}
+.ch{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tryb{flex:none;background:none;border:0;color:var(--hot);font-weight:700;padding:0 0 0 12px}
+.chb>pre{margin:4px 0 0;font-size:16px}
+.ch i{font-style:normal}.hk{color:#ff9cc2;font-weight:700}.hs{color:#ffe14d}.hn{color:#7fe0ba}.hf{color:#a9d4ff}.hc{color:#c98aa6}
+.prints{display:flex;gap:12px;margin:8px 0 0;align-items:baseline}.prints span{font-size:15px;color:var(--soft);flex:none}
+.prints samp{font:700 16px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.gapt{margin-top:28px}h3.gapt{margin-bottom:10px}
+details.top{border-top:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal a{position:relative;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--tint);color:inherit;text-decoration:none;font-size:16px}
+.cal .y{background:var(--ok);color:var(--bg);font-weight:700}
+.cal [aria-current]{outline:3px solid var(--hot);outline-offset:1px;font-weight:700}
+.cal .s::after{content:"";position:absolute;bottom:5px;width:6px;height:6px;border-radius:50%;background:var(--hot)}.cal .y.s::after{background:var(--bg)}
+.prog{display:flex;gap:4px;margin:16px 0}.prog span{flex:1;height:12px;border-radius:4px;background:var(--tint)}.prog .y{background:var(--ok)}
+summary .yy{color:var(--ok);font-weight:700}
+.big{font-size:21px;line-height:1.3}
+nav div{grid-template-columns:repeat(5,1fr)}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}.cal{grid-template-columns:repeat(10,minmax(0,1fr))}}
