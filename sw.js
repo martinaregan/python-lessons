@@ -1,6 +1,6 @@
 // Keeps the app opening without internet. Bump CACHE when fonts, icons or the Python engine change.
-const CACHE = 'python-lessons-v2';
-const FILES = ['./', './lessons.js', './app.js', './extras.js', './extras.css', './skulpt.min.js', './skulpt-stdlib.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './fonts/familjen.woff2'];
+const CACHE = 'python-lessons-v3';
+const FILES = ['./', './lessons.js', './app.js', './traces.js', './extras.js', './extras.css', './skulpt.min.js', './skulpt-stdlib.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './fonts/familjen.woff2'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); });
 // Only clear this app's old caches. The other apps on github.io share the same storage.
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('python-lessons-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

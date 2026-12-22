@@ -128,23 +128,22 @@ async function check(x,code){
   return{ok:true,out:r.out};
 }
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const NAMES={pick:"What happens?",order:"Put it in order",fix:"Fix it",write:"Write it"};
 function exercise(host,id,x,done){
-  const q=el("div","q",`<p class="small">${NAMES[x.k]}${val(id)===1?", done before":""}</p><h3>${esc(x.q)}</h3>`);host.append(q);
+  const q=el("div","q",`<h3>${esc(x.q)}</h3>`);host.append(q);
   const finish=ok=>{put(id,ok?1:0);done&&done()};
   if(x.k=="pick"){
-    q.insertAdjacentHTML("beforeend",`<pre>${esc(x.code)}</pre>`+shuffle([0,1,2]).map(i=>`<button class="op" data-i="${i}">${esc(x.o[i])}</button>`).join("")+`<p role="status"></p>`);
-    q.onclick=e=>{const b=e.target.closest(".op");if(!b||b.disabled)return;const ok=b.dataset.i=="0";q.querySelectorAll(".op").forEach(o=>{o.disabled=true;if(o.dataset.i=="0")o.classList.add("r")});if(!ok)b.classList.add("x");q.lastElementChild.textContent=(ok?"Right. ":"Not quite. ")+x.why;finish(ok)};
+    q.insertAdjacentHTML("beforeend",`<pre>${esc(x.code)}</pre>`+shuffle([0,1,2]).map(i=>`<button class="op" data-i="${i}">${esc(x.o[i])}</button>`).join("")+`<div role="status"></div>`);
+    q.onclick=e=>{const b=e.target.closest(".op");if(!b||b.disabled)return;const ok=b.dataset.i=="0";q.querySelectorAll(".op").forEach(o=>{o.disabled=true;if(o.dataset.i=="0")o.classList.add("r")});if(!ok)b.classList.add("x");q.lastElementChild.innerHTML=`<div class="msg ${ok?"good":"bad"}"><p><b>${ok?"Right.":"Not quite."}</b>${ok?"":" "+esc(x.why)}</p></div>`;if(!ok)replay(q.lastElementChild,id);finish(ok)};
   }else if(x.k=="order"){
     let mix=shuffle(x.lines.map((_,i)=>i));if(mix.every((v,i)=>v==i))mix.reverse();
     let put_=[],missed=false,over=false;const box=el("div");q.append(box);
-    const draw=(msg="")=>{box.innerHTML=`<div class="slot">${put_.length?put_.map(i=>`<button class="op ln" data-out="${i}" ${over?"disabled":""}>${esc(x.lines[i])}</button>`).join(""):`<p class="small">Tap the lines below in the right order. Tap one up here to take it back.</p>`}</div>${mix.filter(i=>!put_.includes(i)).map(i=>`<button class="op ln" data-in="${i}">${esc(x.lines[i])}</button>`).join("")}<div role="status">${msg}</div>`};
+    const draw=(msg="")=>{box.innerHTML=`<div class="slot">${put_.length?put_.map(i=>`<button class="op ln" data-out="${i}" ${over?"disabled":""}>${esc(x.lines[i])}</button>`).join(""):`<p class="small">Tap the lines in order. Tap again to undo.</p>`}</div>${mix.filter(i=>!put_.includes(i)).map(i=>`<button class="op ln" data-in="${i}">${esc(x.lines[i])}</button>`).join("")}<div role="status">${msg}</div>`};
     box.onclick=async e=>{const b=e.target.closest("button");if(!b||over)return;
       if(b.dataset.in){put_.push(+b.dataset.in)}else put_=put_.filter(i=>i!=b.dataset.out);
       if(put_.length<x.lines.length)return draw();
       draw(`<p class="small">Running it</p>`);
       try{const want=await run(x.lines.join("\n"),[]),got=await run(put_.map(i=>x.lines[i]).join("\n"),[]);
-        if(!got.err&&got.out===want.out){over=true;draw(`<div class="msg good"><p><b>That works.</b> It prints ${esc(norm(got.out).replace(/\n/g,", "))}.</p></div>`);finish(!missed)}
+        if(!got.err&&got.out===want.out){over=true;draw(`<div class="msg good"><p><b>That works.</b> It prints ${esc(norm(got.out).replace(/\n/g,", "))}.</p></div>`);replay(box,id);finish(!missed)}
         else{missed=true;draw(got.err?errBox({...got.err,raw:""})+`<p class="small">Tap a line up top to take it back.</p>`:`<div class="msg bad"><p>It runs, but prints ${esc(norm(got.out).replace(/\n/g,", ")||"nothing")}. Tap a line up top to take it back.</p></div>`)}
       }catch{draw(`<div class="msg bad"><p>Python didn't load. Check your connection, then take a line back and try again.</p></div>`)}
     };draw();
@@ -160,6 +159,51 @@ function exercise(host,id,x,done){
     h.onclick=()=>res.innerHTML=`<div class="msg bad"><p>${esc(x.hint)}</p></div>`;
     s.onclick=()=>{ed.set(x.start);res.innerHTML=""};
   }
+}
+
+// ---------- Watching code run, one line at a time. The steps come from traces.js
+function watch(host,id,end){
+  const[code,steps]=TRACES[id],L=code.split("\n");let n=0;
+  const w=el("div","wt",`<div class="cl">${L.map(l=>`<div${l?"":" class=\"e\""}>${esc(l)||" "}</div>`).join("")}</div><p class="cap" role="status"></p><div class="bar two"><button class="alt">Back</button><button class="go"></button></div><div class="bx"></div><div class="scr"><p class="small">Screen</p><pre></pre></div>`);
+  const[cl,cap,bar,bx,scr]=w.children,[b,f]=bar.children;
+  const draw=()=>{const s=steps[n],was=new Map(n?steps[n-1].v:[]),same=(steps[n-1]?.f||"")==(s.f||""),lastOut=n?steps[n-1].o:"";
+    [...cl.children].forEach((d,i)=>d.classList.toggle("on",i==s.l-1));cap.textContent=s.c;
+    bx.innerHTML=(s.f?`<p class="small">Inside ${esc(s.f)}</p>`:"")+s.v.map(([k,v])=>`<div class="${same&&was.get(k)===v?"":"new"}"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+    scr.lastElementChild.innerHTML=esc(lastOut)+(s.o!==lastOut?`<mark>${esc(s.o.slice(lastOut.length))}</mark>`:"");
+    b.disabled=!n;const over=n==steps.length-1;f.textContent=over?(end?"My turn":"Watch again"):"Next line"};
+  b.onclick=()=>{n--;draw()};f.onclick=()=>{if(n<steps.length-1)n++;else if(end)return end();else n=0;draw()};
+  host.append(w);draw();
+}
+function replay(host,id){ // a button that opens the player under an answer
+  const k=id.slice(2);if(!TRACES[k])return;const b=el("button","alt","Watch it run");b.onclick=e=>{e.stopPropagation();const d=el("div");b.replaceWith(d);watch(d,k)};host.append(b);
+}
+
+// ---------- Fill the gaps: the answer to a "write" exercise with a few pieces missing
+const TOK=/f"[^"]*"|"[^"]*"|\w+|[=!<>+*\/-]=|\/\/|[^\s\w]/g,SWAP={"*":"+",">":"<","<":">","==":"=","!=":"==",">=":"<=","<=":">=",and:"or",or:"and",append:"add",elif:"else",return:"print",range:"len",len:"range",for:"if",while:"if",if:"for",def:"for",int:"input",input:"print",split:"strip",lower:"upper",replace:"split"};
+const RANK=[/^\*$/,/^(==|!=|>=|<=|<|>|and|or|not)$/,/^(append|len|range|def|return|elif|while|input|int|split|replace|items|get|try|except|open|strip|lower)$/,/^(for|if|else)$/,/^(f?".*"|\d+)$/,/^(?!print$|in$|with$|as$|self$)[a-z]\w*$/i];
+function gapsOf(x){
+  const had=x.start.split("\n").map(s=>s.trim()),out=[];let at=0;
+  for(const line of x.sol.split("\n")){
+    if(line.trim()&&!had.includes(line.trim())&&out.length<4){
+      const t=[...line.matchAll(TOK)];let hit;for(const re of RANK)if(hit=t.find(m=>re.test(m[0])&&!out.some(o=>o.w==m[0]))||t.find(m=>re.test(m[0])))break;
+      if(hit)out.push({i:at+hit.index,w:hit[0]})}
+    at+=line.length+1}
+  return out;
+}
+function gaps(host,x,done){
+  const G=gapsOf(x),extra=[...new Set(G.map(g=>g.w.startsWith('f"')?g.w.slice(1):SWAP[g.w]).filter(w=>w&&!G.some(g=>g.w==w)))].slice(0,2),tiles=shuffle([...G.map(g=>g.w),...extra]),fill=G.map(()=>null);let over=false;
+  const q=el("div","q",`<h3>${esc(x.q)}</h3><div></div>`),box=q.lastElementChild;host.append(q);
+  const code=()=>{let s="",p=0;G.forEach((g,i)=>{s+=x.sol.slice(p,g.i)+(fill[i]==null?"":tiles[fill[i]]);p=g.i+g.w.length});return s+x.sol.slice(p)};
+  const draw=(msg="")=>{let s="",p=0;const now=fill.indexOf(null);G.forEach((g,i)=>{s+=esc(x.sol.slice(p,g.i))+`<button class="gap ${i==now?"now":""}" data-g="${i}" aria-label="Gap ${i+1}${fill[i]==null?", empty":", "+esc(tiles[fill[i]])}" ${over?"disabled":""}>${fill[i]==null?"&nbsp;":esc(tiles[fill[i]])}</button>`;p=g.i+g.w.length});
+    box.innerHTML=`<pre class="gp">${s+esc(x.sol.slice(p))}</pre>${over?"":`<div class="tl">${tiles.map((t,i)=>`<button class="op ln" data-t="${i}" ${fill.includes(i)?"disabled":""}>${esc(t)}</button>`).join("")}</div>`}<div role="status">${msg}</div>`};
+  box.onclick=async e=>{const b=e.target.closest("[data-g],[data-t]");if(!b||over)return;
+    if(b.dataset.g)fill[b.dataset.g]=null;else{const i=fill.indexOf(null);if(i<0)return;fill[i]=+b.dataset.t}
+    draw();if(fill.includes(null))return;
+    try{const c=code(),r=await check(x,c);if(c!==code()||fill.includes(null))return;
+      if(r.ok){over=true;draw(`<div class="msg good"><p><b>That works.</b></p></div>`);done()}
+      else draw(`<div class="msg bad"><p>${r.err?esc(r.err.t):"It runs, but it isn't right yet."} Tap a gap to change it.</p></div>`)
+    }catch{draw(`<div class="msg bad"><p>Python didn't load. Check your connection, then tap a gap and try again.</p></div>`)}};
+  draw();
 }
 
 // ---------- Pages
@@ -182,14 +226,29 @@ function runnable(host,code,id){ // an example you can run and change
 const V={
 learn(m){
   const w=wrong(),n=nextL();
-  m.innerHTML=(w.length?`<h2>Try again</h2><p>${w.length} exercise${w.length>1?"s":""} you got wrong or looked up. Get it right and it goes away.</p><p><a class="alt" href="#review">Go over them</a></p>`:"")+`<h2>Lessons</h2>`+UNITS.map((u,i)=>{const L=LESSONS.filter(l=>l.u==i);return`<details ${n&&n.u==i?"open":""}><summary>${u}<span>${L.filter(doneL).length} of ${L.length}</span></summary>${L.map(l=>`<a class="row" href="#lesson-${l.id}">${l.t}<em class="${doneL(l)?"y":""}">${doneL(l)?"Done":"5 min"}</em></a>`).join("")}</details>`}).join("")+`<p class="small">Nothing's locked, so skip ahead if you know something already.</p>`;
+  m.innerHTML=(w.length?`<h2>Try again</h2><p>${w.length} exercise${w.length>1?"s":""} to go over.</p><p><a class="alt" href="#review">Go over them</a></p>`:"")+`<h2>Lessons</h2>`+UNITS.map((u,i)=>{const L=LESSONS.filter(l=>l.u==i);return`<details ${n&&n.u==i?"open":""}><summary>${u}<span>${L.filter(doneL).length} of ${L.length}</span></summary>${L.map(l=>`<a class="row" href="#lesson-${l.id}">${l.t}<em class="${doneL(l)?"y":""}">${doneL(l)?"Done":"5 min"}</em></a>`).join("")}</details>`}).join("")+`<p class="small">Nothing's locked, so skip ahead if you know something already.</p>`;
 },
-lesson(m,id){
+lesson(m,id){ // one card on screen at a time
   const l=LESSONS.find(x=>x.id==id);if(!l)return V.learn(m);
-  m.innerHTML=`<p class="small">${UNITS[l.u]}</p><h1>${l.t}</h1>${l.text}<h3 style="margin-top:22px">Try it</h3><p class="small">Run it, then change something and run it again.</p><div id="eg"></div><div id="qs"></div><div class="bar" id="end"></div>`;
-  runnable($("eg"),l.eg,"eg-"+l.id);
-  const end=()=>{const i=LESSONS.indexOf(l),n=LESSONS[i+1],d=doneL(l);$("end").innerHTML=(d&&n?`<a class="go" href="#lesson-${n.id}">Next: ${n.t}</a>`:"")+`<a class="alt" href="#learn">All lessons</a>`};
-  l.ex.forEach((x,i)=>exercise($("qs"),exId(l,i),x,end));end();
+  const cards=[{n:"Watch"}];l.ex.forEach((x,i)=>{if(x.k=="write")cards.push({n:"Fill",x,i,gap:1});cards.push({n:{pick:"Guess",order:"Order",fix:"Fix",write:"Type"}[x.k],x,i})});
+  const got=c=>c.x&&val(exId(l,c.i))!=null;
+  m.innerHTML=`<p class="small"><a href="#learn">All lessons</a></p><h1>${l.t}</h1><div class="st" role="group" aria-label="Steps in this lesson"></div><div id="qs"></div><div class="bar" id="end"></div>`;
+  const st=m.querySelector(".st"),qs=$("qs"),end=$("end");let at=0;
+  const ticks=()=>st.innerHTML=cards.map((c,i)=>`<button data-c="${i}" class="${i==at?"on":got(c)?"y":""}" ${i==at?'aria-current="step"':""}>${c.n}</button>`).join("");
+  const nextB=()=>{ticks();const n=LESSONS[LESSONS.indexOf(l)+1],last=at==cards.length-1;
+    end.innerHTML=last?(n?`<a class="go" href="#lesson-${n.id}">Next: ${n.t}</a>`:`<a class="go" href="#learn">All lessons</a>`):`<button class="go">Next</button>`;
+    if(!last)end.firstChild.onclick=()=>go(at+1);end.scrollIntoView({block:"nearest"})};
+  const go=i=>{at=i;const c=cards[i];runs++;qs.innerHTML=end.innerHTML="";ticks();scrollTo(0,0);
+    if(!c.x){
+      qs.append(el("p","big",l.s));watch(qs,l.id,()=>go(1));
+      const d=el("details","",`<summary>Explain it in words</summary>${l.text}`),r=el("details","",`<summary>Change the code</summary>`);qs.append(d,r);
+      r.addEventListener("toggle",()=>{if(r.open&&!r.dataset.d){r.dataset.d=1;runnable(r,l.eg,"eg-"+l.id)}});
+    }else if(c.gap)gaps(qs,c.x,nextB);
+    else{const k=exId(l,c.i);exercise(qs,k,c.x,nextB);
+      if(c.x.k!="pick"&&!got(c)){const s=el("button","alt","Skip for now");s.onclick=()=>{put(k,0);if(at<cards.length-1)go(at+1);else nextB()};end.append(s)}}
+  };
+  st.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.c)};
+  const first=cards.findIndex(c=>c.x&&!got(c)&&!c.gap),any=cards.some(got);go(any&&first>0?(cards[first-1].gap?first-1:first):0);
 },
 review(m){const w=wrong().slice(0,6);m.innerHTML=`<h1>${w.length?"Try these again":"Nothing to go over"}</h1><div id="qs"></div><p><a class="alt" href="#learn">All lessons</a></p>`;w.forEach(([id,x])=>exercise($("qs"),id,x))},
 games(m){
@@ -250,4 +309,4 @@ async function sync(){ // on opening: bring in anything done on another device, 
 }
 drawGH();say(saved?"Progress is saved on this device.":"This browser isn't saving progress.");
 setTimeout(()=>load().catch(()=>{}),400);sync();
-if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js");
+if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

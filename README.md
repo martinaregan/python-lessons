@@ -4,6 +4,7 @@ Short Python lessons with real code that runs in the browser. Works on a phone, 
 
 - `lessons.js` has the lessons and games. Edit the text there.
 - `extras.js` has the cheat sheet, the 100 Days course tracker and the project steps.
+- `traces.js` has the line-by-line steps for watching each lesson's code run.
 - `app.js` runs the pages, checks the code and saves progress.
 - `sw.js` keeps it working offline.
 

@@ -1,4 +1,6 @@
 // The course. Edit the text here and the page picks it up.
+// s is the one line shown with the example. text is the longer version, tucked away under "Explain it in words".
+// After changing any code in here, run: python3 tools/trace.py
 // Exercise kinds: pick (what does it print), order (tap lines into order), fix and write (real code, checked by running it).
 // alt: [find, replace, output] runs the answer again with a different value, so typing the answer in by hand doesn't pass.
 const UNITS=["Warm-up","If and else","And, or, not","Loops","Lists","Working with text","Functions","Dictionaries","Files and errors","Classes","Scripts for work"];
@@ -8,7 +10,7 @@ const fix=(q,start,out,sol,hint,x)=>({k:"fix",q,start,out,sol,hint,...x});
 const write=(q,start,out,sol,hint,x)=>({k:"write",q,start,out,sol,hint,...x});
 const has=(re,msg)=>[re,msg];
 const LESSONS=[
-{id:"vars",u:0,t:"Print and variables",text:`<p><code>print()</code> shows something on screen. A <b>variable</b> is a name that holds a value, so you can use it again.</p><p>Text needs quotes. Variable names don't.</p>`,
+{id:"vars",u:0,t:"Print and variables",s:"A name that holds something.",text:`<p><code>print()</code> shows something on screen. A <b>variable</b> is a name that holds a value, so you can use it again.</p><p>Text needs quotes. Variable names don't.</p>`,
 eg:`cat = "Biscuit"
 print(cat)
 print("Hello", cat)`,ex:[
@@ -19,7 +21,7 @@ print(dya)`,"Friday",`day = "Friday"
 print(day)`,"Look at how the name is spelled on each line."),
 write("Make a variable called city that holds Amsterdam, then print it.","","Amsterdam",`city = "Amsterdam"
 print(city)`,"One line to make it, one line to print it. Text needs quotes.",{must:[has(/city\s*=/,"Make a variable called city first.")]})]},
-{id:"maths",u:0,t:"Sums",text:`<p><code>+</code> <code>-</code> <code>*</code> <code>/</code> do what you'd expect. Two extra ones are handy:</p><ul><li><code>//</code> divides and drops the decimals</li><li><code>%</code> gives what's left over</li></ul>`,
+{id:"maths",u:0,t:"Sums",s:"// drops the decimals. % is what's left over.",text:`<p><code>+</code> <code>-</code> <code>*</code> <code>/</code> do what you'd expect. Two extra ones are handy:</p><ul><li><code>//</code> divides and drops the decimals</li><li><code>%</code> gives what's left over</li></ul>`,
 eg:`print(7 / 2)
 print(7 // 2)
 print(7 % 2)`,ex:[
@@ -28,7 +30,7 @@ order("Put these in order so it prints 48.",`frames = 24`,`seconds = 2`,`total =
 write("price is 12. Print what 3 of them cost, using price.",`price = 12
 `,"36",`price = 12
 print(price * 3)`,"Use * to multiply.",{alt:["price = 12","price = 5","15"]})]},
-{id:"input",u:0,t:"Asking for input",text:`<p><code>input()</code> asks a question and waits. Whatever you type comes back as <b>text</b>, even if it's a number.</p><p>Wrap it in <code>int()</code> when you want to do sums with it.</p>`,
+{id:"input",u:0,t:"Asking for input",s:"Typed answers are text until you use int().",text:`<p><code>input()</code> asks a question and waits. Whatever you type comes back as <b>text</b>, even if it's a number.</p><p>Wrap it in <code>int()</code> when you want to do sums with it.</p>`,
 eg:`age = int(input("How old is the cat? "))
 print(age + 1)`,ex:[
 pick("You type 5. What does this print?",`n = input("Number? ")
@@ -39,7 +41,7 @@ print(n + 1)`,"Wrap the whole input(...) in int( ).",{in:["4"]}),
 write("Ask for a name, then print Hi and the name. I'll test it by typing Sam.","","Hi Sam",`name = input("Name? ")
 print("Hi", name)`,"print(\"Hi\", name) puts the space in for you.",{in:["Sam"],must:[has(/input\s*\(/,"Use input() to ask for the name.")]})]},
 
-{id:"if",u:1,t:"If",text:`<p>An <code>if</code> asks a yes or no question. If the answer's yes, Python runs the line under it. If it's no, it skips that line.</p><p>The <code>if</code> line always ends with a colon.</p>`,
+{id:"if",u:1,t:"If",s:"Is it true? Then go in.",text:`<p>An <code>if</code> asks a yes or no question. If the answer's yes, Python runs the line under it. If it's no, it skips that line.</p><p>The <code>if</code> line always ends with a colon.</p>`,
 eg:`temp = 2
 if temp < 5:
     print("Wear a coat")
@@ -57,7 +59,7 @@ write("If cups is more than 3, print Too much coffee.",`cups = 5
 `,"Too much coffee",`cups = 5
 if cups > 3:
     print("Too much coffee")`,"if cups > 3: then an indented print under it.",{alt:["cups = 5","cups = 1",""]})]},
-{id:"indent",u:1,t:"The space at the start",text:`<p>The space at the start of a line is called the <b>indent</b>. It tells Python which lines belong to the <code>if</code>.</p><p>Four spaces means inside. No spaces means outside. The <b>indent</b> button above the keyboard adds four.</p>`,
+{id:"indent",u:1,t:"The space at the start",s:"Pushed in means it belongs to the if.",text:`<p>The space at the start of a line is called the <b>indent</b>. It tells Python which lines belong to the <code>if</code>.</p><p>Four spaces means inside. No spaces means outside. The <b>indent</b> button above the keyboard adds four.</p>`,
 eg:`hungry = False
 if hungry:
     print("Inside the if")
@@ -74,7 +76,7 @@ print("Nap time")`,"Nap time",`tired = True
 if tired:
     print("Nap time")`,"Tap in front of print, then tap indent."),
 order("Put these in order. It should print Warm and then Bye.",`temp = 25`,`if temp > 20:`,`    print("Warm")`,`print("Bye")`)]},
-{id:"else",u:1,t:"Else",text:`<p><code>else</code> means "otherwise". It runs when the <code>if</code> was a no.</p><p>It never has a question of its own, only a colon, and it lines up with the <code>if</code>.</p>`,
+{id:"else",u:1,t:"Else",s:"If not, do this instead.",text:`<p><code>else</code> means "otherwise". It runs when the <code>if</code> was a no.</p><p>It never has a question of its own, only a colon, and it lines up with the <code>if</code>.</p>`,
 eg:`frame = 1050
 if frame > 1000:
     print("Shot has started")
@@ -100,7 +102,7 @@ if battery < 20:
     print("Charge it")
 else:
     print("Fine")`,"Four lines: if, print, else, print.",{alt:["battery = 60","battery = 5","Charge it"]})]},
-{id:"compare",u:1,t:"Comparing things",text:`<ul><li><code>==</code> the same as</li><li><code>!=</code> not the same as</li><li><code>&gt;</code> more than, <code>&lt;</code> less than</li><li><code>&gt;=</code> that number or more</li><li><code>&lt;=</code> that number or less</li></ul><p>One <code>=</code> stores a value. Two <code>==</code> asks a question.</p>`,
+{id:"compare",u:1,t:"Comparing things",s:"One = stores. Two == asks.",text:`<ul><li><code>==</code> the same as</li><li><code>!=</code> not the same as</li><li><code>&gt;</code> more than, <code>&lt;</code> less than</li><li><code>&gt;=</code> that number or more</li><li><code>&lt;=</code> that number or less</li></ul><p>One <code>=</code> stores a value. Two <code>==</code> asks a question.</p>`,
 eg:`version = 3
 print(version == 3)
 print(version != 3)
@@ -121,7 +123,7 @@ if cats == 2:
     print("Full house")
 else:
     print("Someone's missing")`,"Use double quotes round Someone's missing, because it has an apostrophe in it.",{alt:["cats = 1","cats = 2","Full house"]})]},
-{id:"elif",u:1,t:"More than two choices",text:`<p><code>elif</code> is short for "else if". It asks another question, but only if everything above it was a no.</p><p>Python stops at the first yes. So the order matters.</p>`,
+{id:"elif",u:1,t:"More than two choices",s:"Stop at the first yes.",text:`<p><code>elif</code> is short for "else if". It asks another question, but only if everything above it was a no.</p><p>Python stops at the first yes. So the order matters.</p>`,
 eg:`temp = 15
 if temp > 25:
     print("Shorts")
@@ -146,7 +148,7 @@ elif stars >= 3:
 else:
     print("Skip it")`,"if stars == 5, then elif stars >= 3, then else.",{alt:["stars = 4","stars = 1","Skip it"]})]},
 
-{id:"and",u:2,t:"And",text:`<p><code>and</code> needs <b>both</b> sides to be true.</p><p>It's how you check if a number is in a range: at least this, and no more than that.</p>`,
+{id:"and",u:2,t:"And",s:"Both must be true.",text:`<p><code>and</code> needs <b>both</b> sides to be true.</p><p>It's how you check if a number is in a range: at least this, and no more than that.</p>`,
 eg:`hour = 14
 if hour >= 9 and hour < 18:
     print("At work")`,ex:[
@@ -167,7 +169,7 @@ if frame >= 1001 and frame <= 1100:
     print("Good")
 else:
     print("Check it")`,"frame >= 1001 and frame <= 1100",{alt:["frame = 1200","frame = 1100","Good"]})]},
-{id:"or",u:2,t:"Or",text:`<p><code>or</code> needs at least <b>one</b> side to be true.</p><p>Watch out: write the full question on both sides. <code>day == "Sat" or "Sun"</code> looks right but is always true.</p>`,
+{id:"or",u:2,t:"Or",s:"One is enough.",text:`<p><code>or</code> needs at least <b>one</b> side to be true.</p><p>Watch out: write the full question on both sides. <code>day == "Sat" or "Sun"</code> looks right but is always true.</p>`,
 eg:`day = "Sun"
 if day == "Sat" or day == "Sun":
     print("Lie in")`,ex:[
@@ -192,7 +194,7 @@ if pet == "cat" or pet == "dog":
     print("Fluffy")
 else:
     print("Not fluffy")`,"Write pet == on both sides of or.",{alt:["\"fish\"","\"dog\"","Fluffy"]})]},
-{id:"not",u:2,t:"Not",text:`<p><code>not</code> flips a yes to a no, and a no to a yes.</p><p><code>if not done:</code> reads almost like English.</p>`,
+{id:"not",u:2,t:"Not",s:"Flips yes and no.",text:`<p><code>not</code> flips a yes to a no, and a no to a yes.</p><p><code>if not done:</code> reads almost like English.</p>`,
 eg:`approved = False
 if not approved:
     print("Send another version")`,ex:[
@@ -209,7 +211,7 @@ if not locked:
 else:
     print("All good")`,"if not locked:",{alt:["locked = False","locked = True","All good"]})]},
 
-{id:"for",u:3,t:"Repeat with for",text:`<p>A <code>for</code> loop runs the same lines again and again.</p><p><code>range(3)</code> gives 0, 1, 2. It starts at 0, so you get three numbers but never see a 3.</p>`,
+{id:"for",u:3,t:"Repeat with for",s:"Same lines, again and again.",text:`<p>A <code>for</code> loop runs the same lines again and again.</p><p><code>range(3)</code> gives 0, 1, 2. It starts at 0, so you get three numbers but never see a 3.</p>`,
 eg:`for i in range(3):
     print("Take", i)`,ex:[
 pick("What's the last number this prints?",`for i in range(5):
@@ -219,7 +221,7 @@ fix("This should print Meow twice. Fix it.",`for i in range(2)
     print("Meow")`,"for lines end the same way as if lines."),
 write("Print Hello four times, using a loop.","","Hello\nHello\nHello\nHello",`for i in range(4):
     print("Hello")`,"for i in range(4): and an indented print.",{must:[has(/for\s/,"Use a for loop, so you only type the print once.")]})]},
-{id:"range",u:3,t:"Choosing where to start",text:`<p><code>range(start, stop)</code> starts where you say and stops <b>before</b> the second number.</p><p>If you want the last number included, add 1 to it.</p>`,
+{id:"range",u:3,t:"Choosing where to start",s:"Stops just before the last number.",text:`<p><code>range(start, stop)</code> starts where you say and stops <b>before</b> the second number.</p><p>If you want the last number included, add 1 to it.</p>`,
 eg:`for frame in range(1001, 1004):
     print(frame)`,ex:[
 pick("Which numbers does this print?",`for n in range(2, 5):
@@ -229,7 +231,7 @@ fix("This should print 1, 2 and 3. It stops too early. Fix it.",`for n in range(
     print(n)`,"The second number isn't included."),
 write("Print the frames from 1001 to 1005, including 1005.","","1001\n1002\n1003\n1004\n1005",`for frame in range(1001, 1006):
     print(frame)`,"Stop one past the last frame you want.",{must:[has(/range\s*\(/,"Use range().")]})]},
-{id:"total",u:3,t:"Adding things up",text:`<p>To add up in a loop, start a total at 0 <b>before</b> the loop, then add to it inside.</p><p><code>total += n</code> means "add n to what's already there".</p>`,
+{id:"total",u:3,t:"Adding things up",s:"Start at 0, then keep adding.",text:`<p>To add up in a loop, start a total at 0 <b>before</b> the loop, then add to it inside.</p><p><code>total += n</code> means "add n to what's already there".</p>`,
 eg:`total = 0
 for n in range(1, 4):
     total += n
@@ -246,7 +248,7 @@ for i in range(3):
     total += 5
 print(total)`,"Move total = 0 above the loop, with no indent."),
 order("Put these in order. It should print 6.",`total = 0`,`for n in range(1, 4):`,`    total += n`,`print(total)`)]},
-{id:"while",u:3,t:"Repeat with while",text:`<p><code>while</code> keeps going for as long as something's true. Use it when you don't know how many times you'll need.</p><p>Something inside has to change, or it never stops. If that happens here, the app stops it for you after a few seconds.</p>`,
+{id:"while",u:3,t:"Repeat with while",s:"Keep going until it's not true.",text:`<p><code>while</code> keeps going for as long as something's true. Use it when you don't know how many times you'll need.</p><p>Something inside has to change, or it never stops. If that happens here, the app stops it for you after a few seconds.</p>`,
 eg:`treats = 3
 while treats > 0:
     print("Treats left:", treats)
@@ -269,7 +271,7 @@ while n > 0:
     n -= 1
 print("Lift off")`,"The last print has no indent, so it runs after the loop.",{must:[has(/while\s/,"Use while for this one.")]})]},
 
-{id:"list",u:4,t:"Making a list",text:`<p>A list holds lots of things in order, inside square brackets.</p><p>Python counts from 0, so <code>[0]</code> is the first one. <code>[-1]</code> is the last.</p>`,
+{id:"list",u:4,t:"Making a list",s:"Many things, counted from 0.",text:`<p>A list holds lots of things in order, inside square brackets.</p><p>Python counts from 0, so <code>[0]</code> is the first one. <code>[-1]</code> is the last.</p>`,
 eg:`shots = ["sh010", "sh020", "sh030"]
 print(shots[0])
 print(shots[-1])`,ex:[
@@ -280,7 +282,7 @@ print(colours[3])`,"blue",`colours = ["red", "green", "blue"]
 print(colours[2])`,"The first is 0. What does that make the third?"),
 write("Make a list called cats with Tom and Jess in it. Print the first one.","","Tom",`cats = ["Tom", "Jess"]
 print(cats[0])`,"Square brackets, quotes and a comma between them.",{must:[has(/cats\s*=\s*\[/,"Make a list called cats with square brackets."),has(/cats\s*\[\s*0\s*\]/,"Use cats[0] to get the first one.")]})]},
-{id:"append",u:4,t:"Adding and counting",text:`<p><code>.append()</code> adds something to the end of a list. <code>len()</code> tells you how many things are in it.</p>`,
+{id:"append",u:4,t:"Adding and counting",s:"append adds one. len counts them.",text:`<p><code>.append()</code> adds something to the end of a list. <code>len()</code> tells you how many things are in it.</p>`,
 eg:`jobs = ["roto"]
 jobs.append("key")
 print(jobs)
@@ -297,7 +299,7 @@ write("Add sh030 to the list, then print how many shots there are.",`shots = ["s
 `,"3",`shots = ["sh010", "sh020"]
 shots.append("sh030")
 print(len(shots))`,"append first, then print(len(shots)).",{must:[has(/append/,"Use append to add it."),has(/len\s*\(/,"Use len() to count them.")]})]},
-{id:"looplist",u:4,t:"Going through a list",text:`<p>A <code>for</code> loop can go through a list one thing at a time. You choose the name for each one.</p><p>People usually use the single word: <code>for shot in shots</code>.</p>`,
+{id:"looplist",u:4,t:"Going through a list",s:"One thing at a time.",text:`<p>A <code>for</code> loop can go through a list one thing at a time. You choose the name for each one.</p><p>People usually use the single word: <code>for shot in shots</code>.</p>`,
 eg:`shots = ["sh010", "sh020"]
 for shot in shots:
     print("Rendering", shot)`,ex:[
@@ -308,7 +310,7 @@ write("Go through the list and print each film.",`films = ["Alien", "Jaws", "Up"
 `,"Alien\nJaws\nUp",`films = ["Alien", "Jaws", "Up"]
 for film in films:
     print(film)`,"for film in films:",{must:[has(/for\s/,"Use a for loop.")]})]},
-{id:"filter",u:4,t:"Picking things out",text:`<p>Put an <code>if</code> inside a loop and you can pick out only what you want. This is half of all useful scripts.</p><p>The <code>if</code> is indented once. What's inside it is indented twice.</p>`,
+{id:"filter",u:4,t:"Picking things out",s:"Look at each one, keep some.",text:`<p>Put an <code>if</code> inside a loop and you can pick out only what you want. This is half of all useful scripts.</p><p>The <code>if</code> is indented once. What's inside it is indented twice.</p>`,
 eg:`frames = [12, 250, 8, 300]
 for f in frames:
     if f > 100:
@@ -327,7 +329,7 @@ for p in prices:
     if p < 10:
         print(p)`,"Loop through prices, then an if inside.",{must:[has(/for\s/,"Use a for loop.")],alt:["12]","1]","4\n9\n1"]})]},
 
-{id:"fstring",u:5,t:"Mixing text and values",text:`<p>Put an <code>f</code> before the quotes and anything in <code>{ }</code> gets swapped for its value.</p><p><code>{n:03d}</code> pads a number with zeros to three digits. That's how you get v007.</p>`,
+{id:"fstring",u:5,t:"Mixing text and values",s:"{ } gets swapped for the value.",text:`<p>Put an <code>f</code> before the quotes and anything in <code>{ }</code> gets swapped for its value.</p><p><code>{n:03d}</code> pads a number with zeros to three digits. That's how you get v007.</p>`,
 eg:`shot = "sh010"
 v = 7
 print(f"{shot}_comp_v{v:03d}")`,ex:[
@@ -341,7 +343,7 @@ v = 4
 `,"sh020_v004",`shot = "sh020"
 v = 4
 print(f"{shot}_v{v:03d}")`,"f\"{shot}_v{v:03d}\"",{alt:["v = 4","v = 12","sh020_v012"]})]},
-{id:"methods",u:5,t:"Changing text",text:`<ul><li><code>.upper()</code> and <code>.lower()</code> change the case</li><li><code>.strip()</code> removes spaces at the ends</li><li><code>.replace("a", "b")</code> swaps one bit for another</li></ul><p>They give you a <b>new</b> piece of text, so save it if you want to keep it.</p>`,
+{id:"methods",u:5,t:"Changing text",s:"Makes a new version of the text.",text:`<ul><li><code>.upper()</code> and <code>.lower()</code> change the case</li><li><code>.strip()</code> removes spaces at the ends</li><li><code>.replace("a", "b")</code> swaps one bit for another</li></ul><p>They give you a <b>new</b> piece of text, so save it if you want to keep it.</p>`,
 eg:`name = "  My File.MOV "
 name = name.strip()
 name = name.lower()
@@ -355,7 +357,7 @@ print(size.lower())`,"It needs brackets at the end to actually do it."),
 write("Swap the spaces for underscores and print the result.",`title = "final final v2"
 `,"final_final_v2",`title = "final final v2"
 print(title.replace(" ", "_"))`,"title.replace(\" \", \"_\")",{alt:["final final v2","a b","a_b"]})]},
-{id:"split",u:5,t:"Splitting text up",text:`<p><code>.split("_")</code> cuts text into a list wherever it finds that character. Then you pick the bit you want.</p>`,
+{id:"split",u:5,t:"Splitting text up",s:"Cut the text into a list.",text:`<p><code>.split("_")</code> cuts text into a list wherever it finds that character. Then you pick the bit you want.</p>`,
 eg:`file = "sh010_comp_v003"
 parts = file.split("_")
 print(parts)
@@ -369,7 +371,7 @@ write("Print only the first name.",`person = "Grace Hopper"
 parts = person.split(" ")
 print(parts[0])`,"Split on the space, then take [0].",{alt:["Grace Hopper","Ada Lovelace","Ada"]})]},
 
-{id:"def",u:6,t:"Making your own command",text:`<p>A <b>function</b> is a bit of code with a name, so you can use it again without retyping it.</p><p><code>def</code> makes it. Nothing happens until you <b>call</b> it by writing its name with brackets.</p>`,
+{id:"def",u:6,t:"Making your own command",s:"Name some code, then call it.",text:`<p>A <b>function</b> is a bit of code with a name, so you can use it again without retyping it.</p><p><code>def</code> makes it. Nothing happens until you <b>call</b> it by writing its name with brackets.</p>`,
 eg:`def feed_cats():
     print("Open tin")
     print("Stand back")
@@ -391,7 +393,7 @@ write("Make a function called shout that prints HEY. Call it twice.","","HEY\nHE
 
 shout()
 shout()`,"def shout(): with an indented print, then shout() on two lines.",{must:[has(/def\s+shout/,"Start with def shout():")]})]},
-{id:"param",u:6,t:"Giving it something",text:`<p>Put a name in the brackets and you can hand the function a value each time.</p><p>If it takes two, separate them with a comma and give them in the same order.</p>`,
+{id:"param",u:6,t:"Giving it something",s:"Put a value in the brackets.",text:`<p>Put a name in the brackets and you can hand the function a value each time.</p><p>If it takes two, separate them with a comma and give them in the same order.</p>`,
 eg:`def greet(name):
     print(f"Hi {name}")
 
@@ -412,7 +414,7 @@ write("Make a function called area that takes w and h and prints w times h. Call
     print(w * h)
 
 area(3, 4)`,"def area(w, h):",{must:[has(/def\s+area\s*\(\s*\w+\s*,\s*\w+/,"Make a function called area that takes two values."),has(/area\s*\(\s*3\s*,\s*4\s*\)/,"Call it with area(3, 4).")]})]},
-{id:"return",u:6,t:"Getting an answer back",text:`<p><code>print</code> shows you something. <code>return</code> <b>hands it back</b>, so the rest of your code can use it.</p><p>The function stops as soon as it hits a return.</p>`,
+{id:"return",u:6,t:"Getting an answer back",s:"Hand the answer back.",text:`<p><code>print</code> shows you something. <code>return</code> <b>hands it back</b>, so the rest of your code can use it.</p><p>The function stops as soon as it hits a return.</p>`,
 eg:`def seconds(frames):
     return frames / 24
 
@@ -435,7 +437,7 @@ write("Make a function called half that returns n divided by 2. Print half(10)."
 
 print(half(10))`,"def half(n): then return n / 2",{must:[has(/def\s+half/,"Make a function called half."),has(/return/,"Use return to hand the answer back.")],alt:["half(10)","half(7)","3.5"]})]},
 
-{id:"dict",u:7,t:"Looking things up",text:`<p>A <b>dictionary</b> matches one thing to another, like a contacts list. It uses curly brackets.</p><p>The bit before the colon is the <b>key</b>. You use the key to look up the value.</p>`,
+{id:"dict",u:7,t:"Looking things up",s:"Look things up by name.",text:`<p>A <b>dictionary</b> matches one thing to another, like a contacts list. It uses curly brackets.</p><p>The bit before the colon is the <b>key</b>. You use the key to look up the value.</p>`,
 eg:`status = {"sh010": "approved", "sh020": "in progress"}
 print(status["sh010"])
 status["sh030"] = "waiting"
@@ -449,7 +451,7 @@ write("Add tea with a price of 2, then print the price of tea.",`prices = {"coff
 `,"2",`prices = {"coffee": 3}
 prices["tea"] = 2
 print(prices["tea"])`,"prices[\"tea\"] = 2",{must:[has(/prices\s*\[\s*["']tea["']\s*\]\s*=|["']tea["']\s*:/,"Put tea into prices first.")]})]},
-{id:"dictloop",u:7,t:"Going through a dictionary",text:`<p><code>.items()</code> gives you the key and the value together, so you need two names in the loop.</p>`,
+{id:"dictloop",u:7,t:"Going through a dictionary",s:"Two names: the key and its value.",text:`<p><code>.items()</code> gives you the key and the value together, so you need two names in the loop.</p>`,
 eg:`hours = {"Ana": 8, "Bo": 6}
 for name, h in hours.items():
     print(f"{name}: {h} hours")`,ex:[
@@ -463,7 +465,7 @@ write("Print the name of each shot that's late.",`shots = {"sh010": "late", "sh0
 for name, status in shots.items():
     if status == "late":
         print(name)`,"Loop with .items(), then an if inside.",{must:[has(/for\s/,"Use a for loop.")],alt:["\"done\"","\"late\"","sh010\nsh020\nsh030"]})]},
-{id:"count",u:7,t:"Counting with a dictionary",text:`<p>To count how often things turn up, start with an empty dictionary and add 1 each time.</p><p><code>.get(x, 0)</code> means "give me the count for x, or 0 if it isn't there yet".</p>`,
+{id:"count",u:7,t:"Counting with a dictionary",s:"Add 1 each time you see it.",text:`<p>To count how often things turn up, start with an empty dictionary and add 1 each time.</p><p><code>.get(x, 0)</code> means "give me the count for x, or 0 if it isn't there yet".</p>`,
 eg:`votes = ["pizza", "sushi", "pizza"]
 count = {}
 for v in votes:
@@ -486,7 +488,7 @@ for s in statuses:
     count[s] = count.get(s, 0) + 1
 print(count["done"])`,"It's the same loop as the example.",{must:[has(/for\s/,"Loop through the list.")],alt:["\"late\"","\"done\"","4"]})]},
 
-{id:"file",u:8,t:"Reading a file",text:`<p><code>with open("name.txt") as f:</code> opens a file and closes it again for you. Then you can loop through its lines.</p><p>Each line has a hidden line break on the end. <code>.strip()</code> gets rid of it.</p><p>There's a pretend file in here called <b>shots.txt</b> with three shots in it.</p>`,
+{id:"file",u:8,t:"Reading a file",s:"One line at a time. \\n is a line break.",text:`<p><code>with open("name.txt") as f:</code> opens a file and closes it again for you. Then you can loop through its lines.</p><p>Each line has a hidden line break on the end. <code>.strip()</code> gets rid of it.</p><p>There's a pretend file in here called <b>shots.txt</b> with three shots in it.</p>`,
 eg:`with open("shots.txt") as f:
     for line in f:
         print(line.strip())`,ex:[
@@ -498,7 +500,7 @@ with open("shots.txt") as f:
     for line in f:
         total += 1
 print(total)`,"Start total at 0, then add 1 for each line.",{must:[has(/open\s*\(/,"Open the file first.")]})]},
-{id:"try",u:8,t:"When things go wrong",text:`<p><code>try</code> says "have a go at this". If it fails, Python jumps to <code>except</code> and carries on, with no crash.</p><p>Name the error you're expecting, so it doesn't hide other mistakes. <code>ValueError</code> is the one you get when <code>int()</code> can't make a number.</p>`,
+{id:"try",u:8,t:"When things go wrong",s:"If it fails, don't crash.",text:`<p><code>try</code> says "have a go at this". If it fails, Python jumps to <code>except</code> and carries on, with no crash.</p><p>Name the error you're expecting, so it doesn't hide other mistakes. <code>ValueError</code> is the one you get when <code>int()</code> can't make a number.</p>`,
 eg:`text = "twelve"
 try:
     print(int(text))
@@ -526,7 +528,7 @@ for item in items:
     except ValueError:
         print("Skipped")`,"Put try and except inside the loop.",{must:[has(/try\s*:/,"Use try and except.")],alt:["\"cat\"","\"3\"","10\n3\n7"]})]},
 
-{id:"class",u:9,t:"Making your own type",text:`<p>A <b>class</b> is a template. You use it to make <b>objects</b> that all have the same details.</p><p><code>__init__</code> runs when you make one. <code>self</code> means "this one I'm working on".</p>`,
+{id:"class",u:9,t:"Making your own type",s:"A template for making things.",text:`<p>A <b>class</b> is a template. You use it to make <b>objects</b> that all have the same details.</p><p><code>__init__</code> runs when you make one. <code>self</code> means "this one I'm working on".</p>`,
 eg:`class Shot:
     def __init__(self, name, frames):
         self.name = name
@@ -564,7 +566,7 @@ write("Finish it: make a Film called Jaws from 1975, then print its year.",`clas
 
 f = Film("Jaws", 1975)
 print(f.year)`,"f = Film(\"Jaws\", 1975)",{must:[has(/Film\s*\(\s*["']Jaws/,"Make one with Film(\"Jaws\", 1975)."),has(/\.year\s*\)/,"Print the year from your object.")]})]},
-{id:"method",u:9,t:"Things it can do",text:`<p>A function inside a class is called a <b>method</b>. You've been using them already: <code>shots.append()</code> is one.</p><p>The first thing in its brackets is always <code>self</code>, but you don't pass it when you call it.</p>`,
+{id:"method",u:9,t:"Things it can do",s:"A function that belongs to an object.",text:`<p>A function inside a class is called a <b>method</b>. You've been using them already: <code>shots.append()</code> is one.</p><p>The first thing in its brackets is always <code>self</code>, but you don't pass it when you call it.</p>`,
 eg:`class Shot:
     def __init__(self, name):
         self.name = name
@@ -615,7 +617,7 @@ print(s.seconds())`,"2.0",`class Shot:
 s = Shot(48)
 print(s.seconds())`,"def seconds(self): then return self.frames / 24",{alt:["Shot(48)","Shot(12)","0.5"]})]},
 
-{id:"rename",u:10,t:"Rename a pile of files",text:`<p>A real one. You've got messy file names and want tidy ones.</p><p>Here it only prints the new names. That's a good habit in real life too: print first, and only rename once it looks right.</p>`,
+{id:"rename",u:10,t:"Rename a pile of files",s:"Tidy up messy names.",text:`<p>A real one. You've got messy file names and want tidy ones.</p><p>Here it only prints the new names. That's a good habit in real life too: print first, and only rename once it looks right.</p>`,
 eg:`files = ["Final Shot.MOV", "New Edit.MOV"]
 for old in files:
     new = old.lower().replace(" ", "_")
@@ -634,7 +636,7 @@ n = 1
 for name in names:
     print(f"{n:02d}_{name}")
     n += 1`,"f\"{n:02d}_{name}\", then add 1 to n.",{must:[has(/for\s/,"Use a loop.")]})]},
-{id:"version",u:10,t:"Version up",text:`<p>Take <b>v003</b> and work out <b>v004</b>. You split the name up, turn the number part into a real number, add 1 and put it back together.</p><p><code>text[1:]</code> means "everything after the first character", so it drops the v.</p>`,
+{id:"version",u:10,t:"Version up",s:"Cut off the v, add 1, put it back.",text:`<p>Take <b>v003</b> and work out <b>v004</b>. You split the name up, turn the number part into a real number, add 1 and put it back together.</p><p><code>text[1:]</code> means "everything after the first character", so it drops the v.</p>`,
 eg:`v = "v003"
 number = int(v[1:])
 number += 1
@@ -647,7 +649,7 @@ write("Print the next version of this file name.",`file = "sh010_comp_v007"
 parts = file.split("_")
 number = int(parts[2][1:]) + 1
 print(f"{parts[0]}_{parts[1]}_v{number:03d}")`,"Split on _, the version is parts[2]. Drop its v with [1:].",{alt:["v007","v099","sh010_comp_v100"]})]},
-{id:"missing",u:10,t:"Find what's missing",text:`<p>Which frames didn't render? Go through every number that <b>should</b> be there and check whether it is.</p><p><code>in</code> asks "is this in the list?" and <code>not in</code> asks the opposite.</p>`,
+{id:"missing",u:10,t:"Find what's missing",s:"Check every number that should be there.",text:`<p>Which frames didn't render? Go through every number that <b>should</b> be there and check whether it is.</p><p><code>in</code> asks "is this in the list?" and <code>not in</code> asks the opposite.</p>`,
 eg:`rendered = [1001, 1002, 1004]
 for f in range(1001, 1005):
     if f not in rendered:
@@ -670,7 +672,7 @@ replied = ["Bo", "Di"]
 for person in team:
     if person not in replied:
         print(person)`,"Loop through team, check against replied.",{must:[has(/for\s/,"Use a loop.")],alt:["[\"Bo\", \"Di\"]","[\"Ana\"]","Bo\nCy\nDi"]})]},
-{id:"sheet",u:10,t:"Clean up a spreadsheet",text:`<p>A spreadsheet saved as CSV is only text with commas in it. So everything you know already works on it.</p><p>There's a pretend one in here called <b>hours.csv</b>. Each line is a name and some hours, and some of the hours are blank.</p>`,
+{id:"sheet",u:10,t:"Clean up a spreadsheet",s:"A spreadsheet is text with commas.",text:`<p>A spreadsheet saved as CSV is only text with commas in it. So everything you know already works on it.</p><p>There's a pretend one in here called <b>hours.csv</b>. Each line is a name and some hours, and some of the hours are blank.</p>`,
 eg:`with open("hours.csv") as f:
     for line in f:
         name, hours = line.strip().split(",")

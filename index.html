@@ -51,6 +51,23 @@ summary::-webkit-details-marker{display:none}summary span{font-size:15px;color:v
 .out{margin:10px 0}.out pre{background:var(--tint);color:var(--ink);white-space:pre-wrap;margin:0;min-height:24px}
 .msg{border-radius:12px;padding:10px 14px;margin:10px 0}.msg p{margin:4px 0}.msg.good{background:var(--okbg)}.msg.bad{background:var(--tint)}
 .ask{display:flex;gap:8px;margin-top:8px}.ask input,.gin{flex:1;font:16px ui-monospace,Menlo,monospace;color:inherit;background:var(--bg);border:2px solid var(--hot);border-radius:10px;padding:10px;width:100%;min-height:46px}
+.big{font-size:21px;line-height:1.3;margin:4px 0 12px}
+.st{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:10px 0 16px}
+.st button{background:none;border:0;border-top:6px solid var(--line);padding:6px 0;font-size:15px;color:var(--soft)}
+.st .y{border-color:var(--ok);color:var(--ok)}.st .on{border-color:var(--hot);color:var(--hot);font-weight:700}
+.st+div .q{margin:0;padding:0;border:0}
+.cl{background:var(--code);color:var(--codeink);border-radius:12px;padding:10px 0;font:16px/1.4 ui-monospace,Menlo,monospace}
+.cl div{padding:4px 12px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:5px solid transparent;opacity:.62}
+.cl .e{line-height:.6}
+.cl .on{background:#7a1f4e;border-color:#ffe14d;opacity:1;font-weight:700}
+.cap{font-size:20px;font-weight:700;line-height:1.25;min-height:50px;margin:12px 0 0;display:flex;align-items:center;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:1fr 2fr;margin:8px 0 16px}.two button:disabled{opacity:.35}
+.bx{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.bx>p{width:100%;margin:0}
+.bx div{border:2px solid var(--line);border-radius:10px;overflow:hidden;max-width:100%}.bx span,.bx b{display:block;padding:3px 12px;font:15px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.bx span{background:var(--tint);color:var(--soft)}.bx b{font-size:18px;font-weight:700}.bx .new{border-color:var(--hot);animation:pop .3s}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}}
+.scr p{margin:12px 0 4px}.scr pre{margin:0 0 16px;background:var(--tint);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px}mark{background:#ffe14d;color:#2b0b1b}
+.gp{line-height:2.5;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}.gap{min-width:44px;min-height:34px;border:2px dashed #c98aa6;border-radius:8px;background:#451329;color:#ffe14d;font:inherit;line-height:1.5;padding:1px 8px}.gap.now{border:2px solid #ffe14d}.gap:disabled{border-color:#7fe0ba;color:#7fe0ba;cursor:default}
+.tl{display:flex;flex-wrap:wrap;gap:8px}.tl .op{width:auto;margin:0;min-width:52px;text-align:center;font-size:17px}.tl .op:disabled{opacity:.3}
 </style><link rel="stylesheet" href="extras.css"></head><body>
 <header class="hero" id="hero"><div class="w"><h1>Python trainer</h1><p id="line">Short lessons, real code.</p><a class="go" id="next" href="#lesson-vars">Start</a>
 <svg viewBox="0 0 400 190" role="img" aria-label="A snake that gets longer as you finish lessons">
@@ -63,6 +80,7 @@ summary::-webkit-details-marker{display:none}summary span{font-size:15px;color:v
 <nav aria-label="Sections"><div><a href="#learn">Learn</a><a href="#days">Course</a><a href="#games">Games</a><a href="#play">Code</a><a href="#cheat">Cheats</a></div></nav>
 <div hidden id="files"></div>
 <script src="lessons.js"></script>
+<script src="traces.js"></script>
 <script src="extras.js"></script>
 <script src="app.js"></script>
 </body></html>
